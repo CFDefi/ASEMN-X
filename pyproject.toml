@@ -1,0 +1,23 @@
+[project]
+name = "asemnx"
+version = "0.1.0"
+description = "ASEMN-X: Adaptive Sparse Expert Memory Network with eXtreme Test-Time Reasoning"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1.0",
+    "einops>=0.7.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

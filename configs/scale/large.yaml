@@ -1,0 +1,80 @@
+# ASEMN-X Large (1.3B params) — full evaluation scale
+model:
+  d_model: 2048
+  vocab_size: 32000
+  max_seq_len: 8192
+  num_macro_blocks: 16
+  dropout: 0.0
+
+attention:
+  num_heads: 32
+  head_dim: 64
+  use_rope: true
+  use_gqa: true
+  num_kv_heads: 8
+
+ssm:
+  d_state: 64
+  d_conv: 4
+  expand_factor: 2
+
+compression:
+  low_rank_dim: 512
+  token_merge_ratio: 0.0
+
+experts:
+  num_domain_families: 6
+  experts_per_family: 16
+  top_k_experts: 2
+  lightweight_dim_ratio: 0.5
+  heavy_dim_ratio: 2.0
+  balance_loss_weight: 0.01
+
+reasoning:
+  max_recurrent_steps: 16
+  halt_threshold: 0.95
+  halt_loss_weight: 0.005
+  enable_tree_search: true
+  beam_width: 6
+  max_tree_depth: 4
+
+memory:
+  working_memory_slots: 1024
+  episodic_capacity: 50000
+  episodic_top_k: 32
+  neural_ltm_size: 4096
+  neural_ltm_lr: 0.0003
+  compress_ratio: 8
+
+verifier:
+  reward_hidden_dim: 512
+  world_model_horizon: 8
+  world_model_d_state: 512
+  consistency_candidates: 5
+  enable_world_model: true
+
+output:
+  speculative_draft_len: 10
+  calibration_temperature: 1.0
+  max_rationale_len: 1024
+
+governor:
+  difficulty_thresholds: [0.25, 0.65]
+  min_reasoning_steps: 1
+  max_reasoning_steps: 16
+  enable_verifier_threshold: 0.4
+
+training:
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  warmup_steps: 4000
+  max_steps: 500000
+  batch_size: 2
+  grad_accum_steps: 16
+  mixed_precision: true
+  loss_weights:
+    lm: 1.0
+    balance: 0.01
+    halt: 0.005
+    reward: 0.1
+    world_model: 0.05

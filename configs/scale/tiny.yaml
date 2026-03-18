@@ -1,0 +1,80 @@
+# ASEMN-X Tiny (25M params) — fast iteration
+model:
+  d_model: 256
+  vocab_size: 32000
+  max_seq_len: 1024
+  num_macro_blocks: 4
+  dropout: 0.1
+
+attention:
+  num_heads: 4
+  head_dim: 64
+  use_rope: true
+  use_gqa: false
+  num_kv_heads: 4
+
+ssm:
+  d_state: 8
+  d_conv: 4
+  expand_factor: 2
+
+compression:
+  low_rank_dim: 64
+  token_merge_ratio: 0.0
+
+experts:
+  num_domain_families: 4
+  experts_per_family: 2
+  top_k_experts: 1
+  lightweight_dim_ratio: 0.5
+  heavy_dim_ratio: 2.0
+  balance_loss_weight: 0.01
+
+reasoning:
+  max_recurrent_steps: 4
+  halt_threshold: 0.95
+  halt_loss_weight: 0.01
+  enable_tree_search: false
+  beam_width: 2
+  max_tree_depth: 2
+
+memory:
+  working_memory_slots: 128
+  episodic_capacity: 1000
+  episodic_top_k: 4
+  neural_ltm_size: 128
+  neural_ltm_lr: 0.001
+  compress_ratio: 4
+
+verifier:
+  reward_hidden_dim: 64
+  world_model_horizon: 2
+  world_model_d_state: 64
+  consistency_candidates: 2
+  enable_world_model: false
+
+output:
+  speculative_draft_len: 3
+  calibration_temperature: 1.0
+  max_rationale_len: 128
+
+governor:
+  difficulty_thresholds: [0.3, 0.7]
+  min_reasoning_steps: 1
+  max_reasoning_steps: 4
+  enable_verifier_threshold: 0.5
+
+training:
+  learning_rate: 0.0006
+  weight_decay: 0.01
+  warmup_steps: 500
+  max_steps: 50000
+  batch_size: 16
+  grad_accum_steps: 2
+  mixed_precision: true
+  loss_weights:
+    lm: 1.0
+    balance: 0.01
+    halt: 0.01
+    reward: 0.1
+    world_model: 0.05
